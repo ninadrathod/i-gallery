@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>i-gallery — Illustration Player</title>
+  <meta name="description" content="A music-player themed digital illustration gallery.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bungee&family=Caveat:wght@600;700&family=Space+Grotesk:wght@400;500;700&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <div class="app">
+
+    <header class="topbar">
+      <div class="brand">
+        <h1 class="brand-title">
+          <span class="brand-name" id="siteTitle">i-gallery</span>
+          <span class="brand-subtitle">
+            <span class="brand-by">by</span>
+            <a class="brand-author" id="brandAuthor" href="https://ninad.meverse.in" target="_blank" rel="noopener noreferrer">Your's Truly</a>
+          </span>
+        </h1>
+      </div>
+
+      <div class="equalizer" aria-hidden="true">
+        <span></span><span></span><span></span><span></span><span></span>
+      </div>
+
+      <div class="search">
+        <svg class="search-icon" viewBox="0 0 24 24" aria-hidden="true">
+          <circle cx="11" cy="11" r="7"></circle>
+          <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+        </svg>
+        <input id="searchInput" type="text" placeholder="Search illustrations…" autocomplete="off">
+      </div>
+    </header>
+
+    <div class="layout">
+
+      <!-- LEFT: now-playing panel -->
+      <aside class="player-panel" id="playerPanel">
+        <div class="cover-wrap">
+          <div class="cover-frame">
+            <img id="playerCover" class="cover-art" src="" alt="" hidden>
+            <div class="cover-placeholder" id="coverPlaceholder">
+              <svg viewBox="0 0 24 24"><path d="M9 18V5l12-2v13M9 18a3 3 0 11-6 0 3 3 0 016 0zM21 16a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+              <span>Select an illustration</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="player-info">
+          <div class="player-heading">
+            <span class="player-index" id="playerIndex">—</span>
+            <div class="player-text">
+              <h2 id="playerTitle">Nothing selected</h2>
+            </div>
+          </div>
+
+          <div class="controls">
+            <button class="ctrl-btn ctrl-btn-large" id="prevBtn" title="Previous" aria-label="Previous">
+              <svg viewBox="0 0 24 24"><path d="M19 20L9 12l10-8v16zM7 4v16"/></svg>
+            </button>
+            <button class="ctrl-btn ctrl-btn-large" id="nextBtn" title="Next" aria-label="Next">
+              <svg viewBox="0 0 24 24"><path d="M5 4l10 8-10 8V4zM17 4v16"/></svg>
+            </button>
+          </div>
+        </div>
+      </aside>
+
+      <!-- RIGHT: scrollable gallery -->
+      <main class="gallery-panel">
+        <div class="wall">
+          <section class="grid" id="grid"></section>
+        </div>
+
+        <p class="empty-state" id="emptyState" hidden>
+          No illustrations found. Drop some <code>.jpg</code> / <code>.png</code> files into
+          <code>arts/</code> and list them in <code>script.js</code>.
+        </p>
+
+        <footer class="footer">
+          <span id="trackCount">0 tracks</span>
+          <span class="dot">•</span>
+          <span>Illustration Gallery</span>
+        </footer>
+      </main>
+
+    </div>
+  </div>
+
+  <script src="script.js" defer></script>
+</body>
+</html>
